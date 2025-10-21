@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>JSX Map</title>
+
+        <style>
+            .completed {
+                text-decoration: line-through;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="root"></div>
+
+        <script
+            crossorigin
+            src="https://unpkg.com/react@18/umd/react.development.js"
+        ></script>
+        <script
+            crossorigin
+            src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+        ></script>
+
+        <!-- babel -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js"
+            integrity="sha512-BCw4VuBF2HKIgxDP8K7DRHcHzazAAND+5+2E7GgX3CC1u1pteJ415mMJlQfUORjkFT64irzu1jIV93Vfvzkevw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        ></script>
+
+        <script type="text/babel">
+            const tasks = [
+                { id: 1, title: "Quét nhà", isCompleted: true },
+                { id: 2, title: "Rửa bát", isCompleted: false },
+                { id: 3, title: "Nhặt rau", isCompleted: false },
+                { id: 4, title: "Tắm", isCompleted: true },
+                { id: 5, title: "Làm bài tập", isCompleted: true },
+                { id: 6, title: "Lau nhà", isCompleted: false },
+            ];
+
+            const taskList = (
+                <>
+                    <ul>
+                        {tasks.map((task) => (
+                            <li
+                                key={task.id}
+                                className={task.isCompleted ? "completed" : ""}
+                            >
+                                {task.title}
+                            </li>
+                        ))}
+                    </ul>
+                </>
+            );
+
+            ReactDOM.createRoot(document.querySelector("#root")).render(
+                taskList
+            );
+        </script>
+    </body>
+</html>

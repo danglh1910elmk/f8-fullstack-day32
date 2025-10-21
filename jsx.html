@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>JSX</title>
+        <style>
+            a {
+                text-decoration: none;
+            }
+
+            button,
+            a {
+                background: #ccc;
+                border: none;
+                cursor: pointer;
+                transition: 0.2s;
+                margin: 4px;
+            }
+
+            button:hover,
+            a:hover {
+                opacity: 0.8;
+            }
+
+            .btn-primary {
+                background: darkblue;
+                color: #fff;
+            }
+            .btn-primary:hover {
+                background: rgb(51, 51, 174);
+            }
+
+            .btn-rounded {
+                border-radius: 20px;
+            }
+
+            .btn-bordered {
+                border: 2px solid;
+                background: transparent;
+            }
+            .btn-bordered:hover {
+                background: rgb(143, 143, 255);
+            }
+
+            .small {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .medium {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+
+            .large {
+                padding: 14px 24px;
+                font-size: 16px;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="root"></div>
+
+        <script
+            crossorigin
+            src="https://unpkg.com/react@18/umd/react.development.js"
+        ></script>
+        <script
+            crossorigin
+            src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+        ></script>
+
+        <!-- babel -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js"
+            integrity="sha512-BCw4VuBF2HKIgxDP8K7DRHcHzazAAND+5+2E7GgX3CC1u1pteJ415mMJlQfUORjkFT64irzu1jIV93Vfvzkevw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        ></script>
+
+        <script type="text/babel">
+            function Button({
+                primary,
+                rounded,
+                bordered,
+                href,
+                className,
+                size = "m",
+                children,
+                ...rest
+            }) {
+                const classNames = [];
+
+                if (primary) classNames.push("btn-primary");
+                if (className) classNames.push(className);
+                if (rounded) classNames.push("btn-rounded");
+                if (bordered) classNames.push("btn-bordered");
+
+                if (size === "s") classNames.push("small");
+                if (size === "m") classNames.push("medium");
+                if (size === "l") classNames.push("large");
+
+                if (href) {
+                    return (
+                        <a
+                            href={href}
+                            className={classNames.join(" ")}
+                            {...rest}
+                        >
+                            {children}
+                        </a>
+                    );
+                }
+
+                return (
+                    <button className={classNames.join(" ")} {...rest}>
+                        {children}
+                    </button>
+                );
+            }
+
+            const wrapper = (
+                <>
+                    <Button type="button">Button</Button>
+                    <Button type="submit" primary rounded bordered>
+                        Mixed Style
+                        {/* bị ghi đè background thành transparent */}
+                    </Button>
+                    <Button rounded>Rounded Button</Button>
+                    <Button bordered>Bordered Button</Button>
+                    <Button href="https://google.com" target="_blank" primary>
+                        Go To Google
+                    </Button>
+                    <Button bordered rounded>
+                        Rounded Bordered Button
+                    </Button>
+                    <Button size="l" primary>
+                        Large Button
+                    </Button>
+                    <Button size="s" primary bordered>
+                        Small Button
+                    </Button>
+                </>
+            );
+
+            ReactDOM.createRoot(document.querySelector("#root")).render(
+                wrapper
+            );
+        </script>
+    </body>
+</html>
